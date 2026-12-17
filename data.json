@@ -3,6 +3,7 @@
   "coverage": "March 2024 – December 2026 update",
   "workshops": [
     {
+      "program": "Trezor Academy",
       "name": "First Trezor Academy workshop",
       "month": "2026-12",
       "students": 22

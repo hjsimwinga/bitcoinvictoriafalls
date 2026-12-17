@@ -5,8 +5,25 @@ const recordYear = row => row.year ? String(row.year) : (row.month || row.date |
 let dataset = defaultDataset(), records = [], data;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const fmt = (value, month = value.length === 7) => new Date(value + (month ? '-01' : '') + 'T12:00:00').toLocaleDateString('en-GB', month ? {month:'short',year:'numeric'} : {day:'numeric',month:'short',year:'numeric'});
+function updateAcademy(workshops, year = '', area = '', search = '') {
+  const matches = workshops
+    .filter(row => row.program === 'Trezor Academy' &&
+      (!year || recordYear(row) === year) &&
+      Object.values(row).join(' ').toLowerCase().includes(search.toLowerCase()));
+  if (area && matches.some(row => !row.area)) {
+    $('#academy-total').textContent = '—';
+    return;
+  }
+  const total = matches.filter(row => !area || row.area === area)
+    .reduce((sum, row) => sum + row.students, 0);
+  $('#academy-total').textContent = total.toLocaleString('en-GB');
+}
 function render() {
   const education = dataset === 'education';
+  if ($('#academy-metric')) {
+    $('#academy-metric').hidden = !education;
+    if (education) updateAcademy(data.workshops, $('#year').value, $('#area').value, $('#search').value);
+  }
   document.title = (education ? 'Education' : 'Meetups') + ' · Bitcoin Victoria Falls';
   records = (education ? data.cohorts : data.meetups).filter(row =>
     (!$('#year').value || recordYear(row) === $('#year').value) &&
@@ -48,12 +65,19 @@ function selectDataset(id) {
   $('#year').value = ''; $('#area').value = ''; $('#search').value = '';
   if (data) render();
 }
-if (document.body.dataset.page === '1') {
-  window.addEventListener('hashchange', () => selectDataset(defaultDataset()));
-  fetch('data.json?v=20261110-cohorts-20',{cache:'no-store'}).then(response => {
+function loadData() {
+  return fetch('data.json?v=20261217-academy',{cache:'no-store'}).then(response => {
     if (!response.ok) throw Error('Data unavailable');
     return response.json();
-  }).then(result => { data = result; selectDataset(defaultDataset()); }).catch(() => {
+  });
+}
+if (document.body.dataset.page === '0') {
+  loadData().then(result => updateAcademy(result.workshops))
+    .catch(() => console.warn('Using the published Trezor Academy count.'));
+}
+if (document.body.dataset.page === '1') {
+  window.addEventListener('hashchange', () => selectDataset(defaultDataset()));
+  loadData().then(result => { data = result; selectDataset(defaultDataset()); }).catch(() => {
     $('#load-status').textContent = 'Records could not load. Please reload the page.';
   });
   ['year','area','search'].forEach(id => $('#'+id).addEventListener(id === 'search' ? 'input' : 'change', () => { if (data) render(); }));

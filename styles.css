@@ -283,3 +283,12 @@ body:is([data-dataset=meetups], :has(#meetups[aria-pressed=true])) th:nth-child(
 /* Text carries the hierarchy; tabular numerals keep data aligned. */
 .metrics strong,.data-summary strong,.bar b,.event-row time b,.calendar,.event-date,td:first-child,td:last-child{font-family:Inter,Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}.team-person h3{font-weight:500}.section-heading a{font-weight:500}
 
+
+.meetup-figures:has(#academy-metric:not([hidden])) {
+  grid-template-columns: 1fr 1fr 1.3fr;
+  column-gap: clamp(8px, 2vw, 24px);
+  align-items: end;
+}
+@media (max-width: 640px) {
+  .meetup-figures:has(#academy-metric) > div + div { padding-left: 10px; }
+}
