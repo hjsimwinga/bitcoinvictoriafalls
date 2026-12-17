@@ -18,6 +18,9 @@ function updateAcademy(workshops, year = '', area = '', search = '') {
     .reduce((sum, row) => sum + row.students, 0);
   $('#academy-total').textContent = total.toLocaleString('en-GB');
 }
+function formatCount(value, estimated) {
+  return (estimated ? '≈' : '') + value.toLocaleString('en-GB');
+}
 function render() {
   const education = dataset === 'education';
   if ($('#academy-metric')) {
@@ -31,7 +34,7 @@ function render() {
     Object.values(row).join(' ').toLowerCase().includes($('#search').value.toLowerCase())
   );
   const total = records.reduce((sum, row) => sum + (education ? row.graduates : row.attendance), 0);
-  $('#record-total').textContent = total.toLocaleString('en-GB');
+  $('#record-total').textContent = formatCount(total, records.some(row => row.estimated));
   $('#total-label').textContent = education ? 'Total graduates' : 'Total attendance';
   for (const selector of ['#meetup-count', '#record-count']) if ($(selector)) $(selector).textContent = records.length;
   if ($('#record-count-label')) $('#record-count-label').textContent = education ? 'Completed cohorts' : 'Meetups since 2025';
@@ -41,15 +44,15 @@ function render() {
   if ($('#chart-title')) $('#chart-title').textContent = chartTitle;
   $('#chart').setAttribute('aria-label', chartTitle);
   $('#result-count').textContent = records.length + ' ' + (education ? 'cohorts' : 'meetups') + ' shown';
-  const headers = education ? ['Cohort','Graduated','Area','Venue','Graduates'] : ['Date','Event','Venue','Attendance'];
+  const headers = education ? ['Cohort','Cohort month','Area','Venue','Graduates'] : ['Date','Event','Venue','Attendance'];
   $('#table-head').innerHTML = '<tr>' + headers.map(title => '<th scope="col">' + title + '</th>').join('') + '</tr>';
   $('#table-body').innerHTML = records.length ? records.slice().reverse().map(row => {
-    const cells = education ? ['#'+row.cohort, row.month ? fmt(row.month,true) : 'Date unconfirmed', row.area, row.venue || '—', row.graduates] : [fmt(row.date), row.theme, row.venue, row.attendance];
+    const cells = education ? ['#'+row.cohort, row.month ? fmt(row.month,true) : 'Date unconfirmed', row.area, row.venue || '—', row.graduates] : [fmt(row.date), row.theme, row.venue || '—', formatCount(row.attendance, row.estimated)];
     return '<tr>' + cells.map((cell,index) => '<td data-label="' + headers[index] + '">' + esc(cell) + '</td>').join('') + '</tr>';
   }).join('') : '<tr><td colspan="' + headers.length + '">No matching records.</td></tr>';
   const years = [...new Set(records.map(row => recordYear(row)))].sort();
   const totals = years.map(year => records.filter(row => recordYear(row) === year).reduce((sum,row) => sum + (education ? row.graduates : row.attendance),0));
-  $('#chart').innerHTML = years.map((year,index) => '<div class="bar"><b>'+totals[index]+'</b><i style="height:'+Math.max(2,totals[index]/Math.max(...totals)*80)+'px"></i><span>'+year+'</span></div>').join('');
+  $('#chart').innerHTML = years.map((year,index) => '<div class="bar"><b>'+formatCount(totals[index], records.some(row => recordYear(row) === year && row.estimated))+'</b><i style="height:'+Math.max(2,totals[index]/Math.max(...totals)*80)+'px"></i><span>'+year+'</span></div>').join('');
 }
 function download(text, name, type) {
   const url = URL.createObjectURL(new Blob([text],{type}));
@@ -66,7 +69,7 @@ function selectDataset(id) {
   if (data) render();
 }
 function loadData() {
-  return fetch('data.json?v=20261217-academy',{cache:'no-store'}).then(response => {
+  return fetch('data.json?v=20261217-graduations',{cache:'no-store'}).then(response => {
     if (!response.ok) throw Error('Data unavailable');
     return response.json();
   });
@@ -84,7 +87,7 @@ if (document.body.dataset.page === '1') {
   ['education','meetups'].forEach(id => $('#'+id)?.addEventListener('click', () => { location.hash = id; selectDataset(id); }));
   $('#export').addEventListener('click', () => {
     if (!data) return;
-    const keys = dataset === 'education' ? ['cohort','month','year','area','venue','graduates'] : ['date','theme','venue','attendance'];
+    const keys = dataset === 'education' ? ['cohort','month','year','area','venue','graduates'] : ['date','theme','venue','attendance','estimated'];
     const cell = value => '"'+String(value ?? '').replace(/"/g,'""')+'"';
     download([keys,...records.map(row => keys.map(key => key === 'year' ? recordYear(row) : row[key] ?? ''))].map(row => row.map(cell).join(',')).join('\r\n'),dataset+'.csv','text/csv;charset=utf-8');
   });

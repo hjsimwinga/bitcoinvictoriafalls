@@ -122,14 +122,14 @@
     {
       "cohort": 19,
       "graduates": 3,
-      "month": "2026-11",
+      "month": "2026-10",
       "year": 2026,
       "area": "Livingstone"
     },
     {
       "cohort": 20,
       "graduates": 9,
-      "month": "2026-11",
+      "month": "2026-10",
       "year": 2026,
       "area": "Mukuni Village"
     }
@@ -254,6 +254,20 @@
       "attendance": 43,
       "theme": "Meetup",
       "venue": "Solid Rock"
+    },
+    {
+      "date": "2026-11",
+      "attendance": 35,
+      "estimated": true,
+      "theme": "Cohort #19 Graduation · Livingstone",
+      "venue": ""
+    },
+    {
+      "date": "2026-11",
+      "attendance": 42,
+      "estimated": true,
+      "theme": "Cohort #20 Graduation · Mukuni Village",
+      "venue": "Royal Mukuni Resort"
     }
   ],
   "merchants": [
@@ -305,14 +319,14 @@
   },
   "notes": [
     "17 cohort rows total 280 graduates. The screenshot footer says 275. Community owner confirmed 280 on 10 October 2026.",
-    "Attendance is event visits, not unique people; 2025 totals 838 and 2026 totals 306.",
-    "Education includes 20 completed cohorts; meetup records end September 2026. Missing months do not imply zero activity.",
+    "Attendance counts visits. The 2025 total is 838 and the 2026 estimate is 383, including both November graduations.",
+    "Education includes 20 completed cohorts; meetup records end November 2026. Missing months do not imply zero activity.",
     "BTC Map and Geyser figures are snapshots checked 10 October 2026, not live API feeds.",
     "Six merchant listings are the latest-added sample displayed by BTC Map, not the full directory. Merchant names preserve source spelling.",
     "Team names and roles supplied by the community owner.",
     "September 2026 meetup at Solid Rock: 43 attendees, supplied by the community owner on 11 October 2026. Exact day not supplied.",
     "2024 meetup records are unavailable; published meetup totals cover records since 2025.",
-    "Community owner confirmed on 10 November 2026: cohort 19, Livingstone, 3 graduates; cohort 20, Mukuni Village, 9 graduates. Both cohorts graduated in November 2026 after starting lessons in October."
+    "Cohorts 19 and 20 completed lessons in October 2026. The November graduation ceremonies drew about 35 people in Livingstone (3 graduates) and about 42 at Royal Mukuni Resort (9 graduates)."
   ],
   "upcoming": [],
   "team": {
