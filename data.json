@@ -1,6 +1,13 @@
 {
-  "updated": "2026-11-10",
-  "coverage": "March 2024 – November 2026 update",
+  "updated": "2026-12-17",
+  "coverage": "March 2024 – December 2026 update",
+  "workshops": [
+    {
+      "name": "First Trezor Academy workshop",
+      "month": "2026-12",
+      "students": 22
+    }
+  ],
   "cohorts": [
     {
       "cohort": 1,
