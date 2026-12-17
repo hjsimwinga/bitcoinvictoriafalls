@@ -6,7 +6,7 @@ Minimal community data website hosted on GitHub Pages.
 - Our first Trezor Academy workshop took place in December 2026 with 22 students. Workshop attendance is tracked separately from graduates and meetups.
 - Update `data.json` for historical records. Overview figures and upcoming event HTML/ICS must also be updated when new data arrives.
 - 323 graduates across 20 cohorts. Cohort 18: 31 graduates, September 2026, Solid Rock, Livingstone.
-- Cohort 19: 3 graduates in Livingstone. Cohort 20: 9 graduates in Mukuni Village. Confirmed 10 November 2026; graduation dates unconfirmed. October calendar entries retain historical lesson start dates.
+- Cohort 19: 3 graduates in Livingstone. Cohort 20: 9 graduates in Mukuni Village. Both cohorts graduated in November 2026. October calendar entries retain historical lesson start dates.
 - BTC Map snapshot: 124 merchants on 10 October 2026. No embedded map.
 - Meetup attendance counts visits, not unique people.
 

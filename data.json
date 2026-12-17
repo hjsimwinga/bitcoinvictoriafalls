@@ -121,14 +121,14 @@
     {
       "cohort": 19,
       "graduates": 3,
-      "month": null,
+      "month": "2026-11",
       "year": 2026,
       "area": "Livingstone"
     },
     {
       "cohort": 20,
       "graduates": 9,
-      "month": null,
+      "month": "2026-11",
       "year": 2026,
       "area": "Mukuni Village"
     }
@@ -311,7 +311,7 @@
     "Team names and roles supplied by the community owner.",
     "September 2026 meetup at Solid Rock: 43 attendees, supplied by the community owner on 11 October 2026. Exact day not supplied.",
     "2024 meetup records are unavailable; published meetup totals cover records since 2025.",
-    "Community owner confirmed on 10 November 2026: cohort 19, Livingstone, 3 graduates; cohort 20, Mukuni Village, 9 graduates. Graduation dates not supplied; both cohorts completed in 2026 after their October lesson starts."
+    "Community owner confirmed on 10 November 2026: cohort 19, Livingstone, 3 graduates; cohort 20, Mukuni Village, 9 graduates. Both cohorts graduated in November 2026 after starting lessons in October."
   ],
   "upcoming": [],
   "team": {
