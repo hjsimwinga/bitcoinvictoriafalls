@@ -259,6 +259,7 @@
       "date": "2026-11",
       "attendance": 35,
       "estimated": true,
+      "graduationCohort": 19,
       "theme": "Cohort #19 Graduation · Livingstone",
       "venue": ""
     },
@@ -266,6 +267,7 @@
       "date": "2026-11",
       "attendance": 42,
       "estimated": true,
+      "graduationCohort": 20,
       "theme": "Cohort #20 Graduation · Mukuni Village",
       "venue": "Royal Mukuni Resort"
     }

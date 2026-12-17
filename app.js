@@ -68,15 +68,51 @@ function selectDataset(id) {
   $('#year').value = ''; $('#area').value = ''; $('#search').value = '';
   if (data) render();
 }
+function latestEducation({ workshops, cohorts, meetups }) {
+  const ceremonies = new Map();
+  for (const event of meetups) {
+    const id = event.graduationCohort ?? Number(event.theme.match(/cohort\s*#?(\d+)\s+graduation/i)?.[1]);
+    if (id && event.date > (ceremonies.get(id)?.date || '')) ceremonies.set(id, event);
+  }
+  const updates = workshops.map(w => ({
+    date: w.date || w.month, area: w.area, title: w.name,
+    detail: w.students + (w.students === 1 ? ' student attended' : ' students attended')
+  }));
+  for (const c of cohorts) {
+    const ceremony = ceremonies.get(c.cohort);
+    const date = ceremony?.date || c.month;
+    if (!date) continue;
+    let detail = c.graduates + (c.graduates === 1 ? ' graduate' : ' graduates');
+    if (ceremony) {
+      detail += ' · ' + (ceremony.estimated ? 'About ' : '') + ceremony.attendance + ' attended';
+      if (ceremony.venue) detail += ' at ' + ceremony.venue;
+    }
+    updates.push({ date, area: c.area, title: 'Cohort ' + c.cohort + (ceremony ? ' graduation' : ''), detail });
+  }
+  return updates.filter(row => row.date).sort((a,b) => b.date.localeCompare(a.date)).slice(0,3);
+}
+function renderLatestEducation(result) {
+  $('#latest-education').innerHTML = latestEducation(result).map((row, index) => {
+    const month = new Date(row.date.slice(0,7) + '-01T12:00:00')
+      .toLocaleDateString('en-GB', {month:'long', year:'numeric'});
+    const label = [month, row.area].filter(Boolean).join(' · ').toUpperCase();
+    return '<article class="event-row"><div><small class="' + (index % 2 ? 'orange' : 'cyan') + '">' +
+      esc(label) + '</small><h2>' + esc(row.title) + '</h2><p>' + esc(row.detail) + '</p></div></article>';
+  }).join('') || '<p>No education updates yet.</p>';
+}
 function loadData() {
-  return fetch('data.json?v=20261217-graduations',{cache:'no-store'}).then(response => {
+  return fetch('data.json?v=20261217-latest',{cache:'no-store'}).then(response => {
     if (!response.ok) throw Error('Data unavailable');
     return response.json();
   });
 }
 if (document.body.dataset.page === '0') {
-  loadData().then(result => updateAcademy(result.workshops))
-    .catch(() => console.warn('Using the published Trezor Academy count.'));
+  loadData().then(result => {
+    renderLatestEducation(result);
+    updateAcademy(result.workshops);
+  }).catch(() => {
+    $('#latest-education').textContent = 'Education updates could not load. Please refresh the page.';
+  });
 }
 if (document.body.dataset.page === '1') {
   window.addEventListener('hashchange', () => selectDataset(defaultDataset()));
